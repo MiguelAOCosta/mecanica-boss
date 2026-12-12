@@ -648,6 +648,17 @@ img { display: block; }
   box-shadow: 0 0 0 4px rgba(224, 123, 36, .16);
 }
 .btn-submit { width: 100%; margin-top: .3rem; }
+.btn-submit[disabled] { opacity: .65; cursor: wait; transform: none; }
+.form-honeypot { display: none !important; }
+.form-success {
+  padding: 1rem 1.15rem;
+  border: 1px solid #bfe3c8;
+  border-radius: 12px;
+  background: #eefaf1;
+  color: #176b35;
+  font-weight: 600;
+  line-height: 1.55;
+}
 
 /* ---------- Footer ---------- */
 .site-footer {

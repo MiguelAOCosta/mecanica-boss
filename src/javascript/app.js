@@ -45,6 +45,22 @@
     });
   }
 
+  /* ---------- Formulário de agendamento ---------- */
+  var form = document.querySelector(".book-form");
+  if (form) {
+    var success = form.querySelector("[data-form-success]");
+    if (success && new URLSearchParams(window.location.search).get("enviado") === "1") {
+      success.hidden = false;
+    }
+    form.addEventListener("submit", function () {
+      var submit = form.querySelector("[type='submit']");
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = "A enviar…";
+      }
+    });
+  }
+
   /* ---------- Galeria ---------- */
   var slider = document.querySelector("[data-slider]");
   if (!slider) return;
