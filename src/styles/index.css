@@ -28,15 +28,71 @@
   --radius: 18px;
 }
 
+/* Base reset — sem isto o browser aplica margens, fonte serifada
+   e links azuis por defeito a toda a página. */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 html {
+  scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  overflow-x: clip;
 }
 
 body {
+  margin: 0;
+  overflow-x: clip;
   background: #fbfbfc;
   color: var(--color-text-dark);
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img,
+iframe {
+  max-width: 100%;
+}
+
+img {
+  display: block;
+}
+
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+.section-full {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.logo-color {
+  color: var(--color-bg-button);
 }
 
 ::selection {
@@ -103,9 +159,15 @@ header {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  width: fit-content;
+  max-width: 100%;
   padding: 0.85rem 1.7rem;
+  border: none;
   border-radius: 999px;
+  background: var(--color-bg-button);
+  color: #fff;
   font-weight: 600;
+  cursor: pointer;
   letter-spacing: 0.01em;
   box-shadow: 0 12px 26px rgba(224, 123, 36, 0.35);
   transition: transform 0.25s ease, background-color 0.25s ease,
@@ -143,8 +205,8 @@ header {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(10, 14, 20, 0.88) 0%, rgba(10, 14, 20, 0.62) 46%, rgba(10, 14, 20, 0.18) 100%),
-    linear-gradient(to top, rgba(10, 14, 20, 0.55), transparent 45%);
+    linear-gradient(90deg, rgba(10, 14, 20, 0.78) 0%, rgba(10, 14, 20, 0.52) 46%, rgba(10, 14, 20, 0.12) 100%),
+    linear-gradient(to top, rgba(10, 14, 20, 0.45), transparent 45%);
 }
 
 .hero-content {
@@ -165,6 +227,8 @@ header {
 
 .hero-scroll {
   z-index: 1;
+  left: 50%;
+  transform: translateX(-50%);
   bottom: 1.75rem;
   border-color: rgba(255, 255, 255, 0.65);
   background: rgba(255, 255, 255, 0.08);
@@ -591,5 +655,112 @@ footer * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Correções após revisão visual ---------- */
+/* Header: o botão do menu não pode reaparecer em móvel por causa de .btn */
+@media screen and (max-width: 900px) {
+  header .menu-btn {
+    display: none;
+  }
+
+  .menu-list {
+    left: 0;
+    width: 100%;
+    background: rgba(13, 18, 26, 0.97);
+  }
+
+  .menu-hamburger {
+    margin: 0;
+    padding: 0.5rem;
+  }
+}
+
+/* Galeria: slides inativos não intercetam nem ficam como fantasma */
+.slider .slider-list .slider-item {
+  pointer-events: none;
+}
+
+.slider .slider-list .slider-item.active-slider {
+  pointer-events: auto;
+}
+
+.thumbnail {
+  scrollbar-width: none;
+}
+
+/* Contactos: ícones sociais legíveis */
+.contacts-content .social {
+  background: var(--color-ink);
+}
+
+/* Formulário: decorativos atrás do conteúdo, sem tapar texto */
+.books {
+  isolation: isolate;
+}
+
+.books .circle {
+  z-index: 0;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.books .section-title,
+.books .subtitle,
+.books .book-container {
+  position: relative;
+  z-index: 1;
+}
+
+.book-container .btn {
+  background: var(--color-bg-button);
+  color: #fff;
+}
+
+/* Footer: texto claro sobre fundo escuro */
+footer,
+footer p,
+footer a,
+footer span {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+footer a:hover {
+  color: #fff;
+}
+
+.footer-container {
+  align-items: center;
+}
+
+@media screen and (max-width: 640px) {
+  .hero-container {
+    min-height: 92svh;
+  }
+
+  .slider {
+    height: min(78svh, 620px);
+    min-height: 540px;
+  }
+
+  .service-card {
+    min-height: 0;
+    padding: 1.75rem 1.4rem;
+  }
+
+  .books .circle.one {
+    width: 84px;
+    height: 84px;
+  }
+
+  .books .circle.three {
+    width: 64px;
+    height: 64px;
+  }
+
+  .top {
+    right: 1rem;
+    bottom: 1rem;
   }
 }
