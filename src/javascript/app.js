@@ -49,8 +49,16 @@
   var form = document.querySelector(".book-form");
   if (form) {
     var success = form.querySelector("[data-form-success]");
-    if (success && new URLSearchParams(window.location.search).get("enviado") === "1") {
+    var params = new URLSearchParams(window.location.search);
+    if (success && params.get("enviado") === "1") {
       success.hidden = false;
+      // Remove o parâmetro do URL para a mensagem não reaparecer ao atualizar a página.
+      params.delete("enviado");
+      var query = params.toString();
+      window.history.replaceState(null, "", window.location.pathname + (query ? "?" + query : "") + window.location.hash);
+      window.setTimeout(function () {
+        success.hidden = true;
+      }, 10000);
     }
     form.addEventListener("submit", function () {
       var submit = form.querySelector("[type='submit']");
